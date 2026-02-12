@@ -10,37 +10,39 @@
       justify-content: center;
       align-items: center;
       height: 100vh;
-      background-color: #ff4d4d;
       font-family: 'Arial', sans-serif;
       color: #fff;
       text-align: center;
       overflow: hidden;
       padding: 20px;
+
+      /* Fondo con imagen tierna */
+      background-image: url('https://images.unsplash.com/photo-1511974035430-5de47d3b95da?auto=format&fit=crop&w=1350&q=80'); 
+      background-size: cover;
+      background-position: center;
     }
 
-    h1 { font-size: 2em; margin-bottom: 20px; }
+    h1 { font-size: 2em; margin-bottom: 20px; text-shadow: 2px 2px #ff9999; }
 
     button {
-      padding: 10px 20px;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0;
       margin: 10px;
-      font-size: 18px;
+      font-size: 20px;
       cursor: pointer;
       border: none;
-      border-radius: 10px;
-      background-color: #c70039;
-      color: white;
+      border-radius: 15px;
+      background-color: #ffb3c6; /* pastel rosa */
+      color: #fff;
       transition: 0.3s;
       position: relative;
     }
 
-    button:hover { background-color: #ff1a1a; }
-
-    #teclado {
-      display: none;
-      grid-template-columns: repeat(3, 60px);
-      grid-gap: 10px;
-      margin-top: 20px;
-    }
+    button:hover { background-color: #ffa3b3; }
 
     #display {
       margin-top: 15px;
@@ -52,7 +54,7 @@
       display: none;
       margin-top: 30px;
       max-width: 500px;
-      background-color: #ff8080;
+      background-color: rgba(255, 179, 198, 0.9); /* pastel semitransparente */
       padding: 20px;
       border-radius: 15px;
       color: #fff;
@@ -83,7 +85,7 @@
   <button id="noButton">No</button>
 </div>
 
-<div id="teclado">
+<div id="teclado" style="display:none;">
   <p>Ingresa la fecha (DDMM):</p>
   <div id="display"></div>
   <div style="display: grid; grid-template-columns: repeat(3, 60px); grid-gap: 10px; justify-content: center;">
@@ -112,9 +114,8 @@
 
 <script>
 const noButton = document.getElementById('noButton');
-
 noButton.addEventListener('mouseenter', () => {
-  const x = Math.random() * 200 - 100; // se mueve ±100px
+  const x = Math.random() * 200 - 100;
   const y = Math.random() * 50 - 25;
   noButton.style.transform = `translate(${x}px, ${y}px)`;
 });
@@ -161,7 +162,6 @@ function iniciarCorazones() {
     heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
     heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
     document.body.appendChild(heart);
-    // Eliminar después de 5s
     setTimeout(() => heart.remove(), 5000);
   }, 300);
 }
