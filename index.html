@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>San Valentín 💖</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #ff4d4d;
+      font-family: 'Arial', sans-serif;
+      color: #fff;
+      text-align: center;
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    h1 { font-size: 2em; margin-bottom: 20px; }
+
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      font-size: 18px;
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      background-color: #c70039;
+      color: white;
+      transition: 0.3s;
+      position: relative;
+    }
+
+    button:hover { background-color: #ff1a1a; }
+
+    #teclado {
+      display: none;
+      grid-template-columns: repeat(3, 60px);
+      grid-gap: 10px;
+      margin-top: 20px;
+    }
+
+    #display {
+      margin-top: 15px;
+      font-size: 24px;
+      letter-spacing: 5px;
+    }
+
+    #carta {
+      display: none;
+      margin-top: 30px;
+      max-width: 500px;
+      background-color: #ff8080;
+      padding: 20px;
+      border-radius: 15px;
+      color: #fff;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    .corazon {
+      position: absolute;
+      color: #ff1a75;
+      font-size: 24px;
+      animation: caer 5s linear infinite;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    @keyframes caer {
+      0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<h1>💖 ¿Estás listo? 💖</h1>
+<div id="botonesInicio">
+  <button onclick="mostrarTeclado()">Sí</button>
+  <button id="noButton">No</button>
+</div>
+
+<div id="teclado">
+  <p>Ingresa la fecha (DDMM):</p>
+  <div id="display"></div>
+  <div style="display: grid; grid-template-columns: repeat(3, 60px); grid-gap: 10px; justify-content: center;">
+    <button onclick="agregarNumero('1')">1</button>
+    <button onclick="agregarNumero('2')">2</button>
+    <button onclick="agregarNumero('3')">3</button>
+    <button onclick="agregarNumero('4')">4</button>
+    <button onclick="agregarNumero('5')">5</button>
+    <button onclick="agregarNumero('6')">6</button>
+    <button onclick="agregarNumero('7')">7</button>
+    <button onclick="agregarNumero('8')">8</button>
+    <button onclick="agregarNumero('9')">9</button>
+    <button onclick="borrar()">C</button>
+    <button onclick="agregarNumero('0')">0</button>
+    <button onclick="reiniciar()">↺</button>
+  </div>
+</div>
+
+<div id="carta">
+  <h2>Feliz Día de San Valentín 💖</h2>
+  <p>
+    Sé que podés sentir cuánto cariño te tengo, incluso estando lejos. Estoy agradecida de que la vida nos haya hecho coincidir y de tenerte en mi vida. Me encanta cómo siempre sabés qué decir para hacerme sentir bien, y gracias por hacer todo más fácil y lindo. Me gusta mucho lo que se está dando entre nosotros y cómo podemos estar cerca aunque haya distancia. Sos de esas personas que hacen que todo sea más simple y divertido. Te amo mucho.<br>
+    Xoxo
+  </p>
+</div>
+
+<script>
+const noButton = document.getElementById('noButton');
+
+noButton.addEventListener('mouseenter', () => {
+  const x = Math.random() * 200 - 100; // se mueve ±100px
+  const y = Math.random() * 50 - 25;
+  noButton.style.transform = `translate(${x}px, ${y}px)`;
+});
+
+function mostrarTeclado() {
+  document.getElementById('botonesInicio').style.display = 'none';
+  document.getElementById('teclado').style.display = 'block';
+}
+
+let codigoIngresado = '';
+
+function agregarNumero(num) {
+  if(codigoIngresado.length < 4) {
+    codigoIngresado += num;
+    document.getElementById('display').innerText = '*'.repeat(codigoIngresado.length);
+  }
+  if(codigoIngresado === '1402') {
+    mostrarCarta();
+    iniciarCorazones();
+  }
+}
+
+function borrar() {
+  codigoIngresado = codigoIngresado.slice(0, -1);
+  document.getElementById('display').innerText = '*'.repeat(codigoIngresado.length);
+}
+
+function reiniciar() {
+  codigoIngresado = '';
+  document.getElementById('display').innerText = '';
+}
+
+function mostrarCarta() {
+  document.getElementById('carta').style.display = 'block';
+  document.getElementById('teclado').style.display = 'none';
+}
+
+function iniciarCorazones() {
+  setInterval(() => {
+    const heart = document.createElement('div');
+    heart.classList.add('corazon');
+    heart.innerText = '💖';
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+    heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+    document.body.appendChild(heart);
+    // Eliminar después de 5s
+    setTimeout(() => heart.remove(), 5000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
